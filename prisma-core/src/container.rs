@@ -1742,12 +1742,6 @@ fn unique_object_count(records: &[Record]) -> usize {
     ids.len()
 }
 
-fn temp_path(path: &Path) -> PathBuf {
-    let mut os = path.as_os_str().to_os_string();
-    os.push(".tmp");
-    PathBuf::from(os)
-}
-
 fn backup_path(path: &Path) -> PathBuf {
     let mut os = path.as_os_str().to_os_string();
     os.push(".bak");

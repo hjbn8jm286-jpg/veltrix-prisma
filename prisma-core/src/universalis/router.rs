@@ -1,7 +1,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use super::json_csv::{export_text_family, parse_text_family};
+use super::json_csv::parse_text_family;
 use super::ooxml::{parse_ooxml, wav_info};
 use super::{detect, FormatId, Level, SemanticDoc};
 use crate::error::{Error, Result};

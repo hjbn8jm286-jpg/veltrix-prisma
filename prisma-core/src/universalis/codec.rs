@@ -6,9 +6,8 @@
 
 use std::io::{Cursor, Read, Write};
 
-use super::{guard_size, FormatId, Node, SemanticDoc, MAX_ZIP_ENTRIES};
+use super::{guard_size, FormatId, MAX_ZIP_ENTRIES};
 use crate::error::{Error, Result};
-use crate::object;
 
 const SLOT: &[u8] = &[b'P'; 180];
 const SQLITE: &[u8] = include_bytes!("../../fixtures/template.sqlite");
@@ -159,15 +158,6 @@ pub fn read_text(format: FormatId, bytes: &[u8]) -> Result<String> {
         }
     };
     Ok(text.trim().to_string())
-}
-
-pub fn to_doc(format: FormatId, bytes: &[u8]) -> Result<SemanticDoc> {
-    let text = read_text(format, bytes)?;
-    Ok(SemanticDoc::from_original(
-        format,
-        bytes,
-        vec![Node::Paragraph { text }],
-    ))
 }
 
 fn sanitize(text: &str) -> String {
@@ -916,12 +906,4 @@ fn sqlite_text(bytes: &[u8]) -> Result<String> {
     }
     let pos = SQLITE.windows(SLOT.len()).position(|w| w == SLOT).ok_or(Error::Integrity)?;
     utf8(&bytes[pos..pos + SLOT.len()]).map(|s| s.trim().to_string())
-}
-
-fn raw_after_magic(bytes: &[u8]) -> String {
-    marker_text(bytes).unwrap_or_default()
-}
-
-pub fn content_sha(bytes: &[u8]) -> [u8; 32] {
-    object::content_hash(bytes)
 }
